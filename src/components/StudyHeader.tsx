@@ -1,44 +1,29 @@
 import React from "react";
 import {
-  Pin,
   Shuffle,
   RotateCcw,
-  RefreshCw,
   Edit3,
   Trash2,
   Menu,
   Layers,
-  Sparkles,
   BookOpen,
   HelpCircle,
   CheckCircle2,
   Filter,
 } from "lucide-react";
-import { Deck, StudyMode } from "../types";
-import { Language, getTranslation } from "../utils/translations";
+import { useUIStore } from "../store/uiStore";
+import { useDeckStore } from "../store/deckStore";
+import { useStudyStore } from "../store/studyStore";
+import { calculateDeckStats } from "../utils/storage";
+import { getTranslation } from "../utils/translations";
 
 interface StudyHeaderProps {
-  deck: Deck;
-  currentCardIndex: number;
-  totalCards: number;
-  studyMode: StudyMode;
-  isPinned: boolean;
-  isUnseenOnlyMode?: boolean;
-  knownCount: number;
-  learningCount: number;
-  isDarkMode: boolean;
-  uiLanguage: Language;
-  onToggleSidebar: () => void;
-  onChangeMode: (mode: StudyMode) => void;
-  onTogglePin: () => void;
   onShuffle: () => void;
   onResetProgress: () => void;
-  onEditDeck: () => void;
   onDeleteDeck: () => void;
   onToggleUnseenOnly?: () => void;
 }
 
-// Допоміжна функція для розділення довгого тексту перекладу на мобільну і десктопну частини
 const formatModeText = (text: string, separator: string) => {
   if (!text.includes(separator)) return { main: text, sub: "" };
   const parts = text.split(separator);
@@ -46,25 +31,42 @@ const formatModeText = (text: string, separator: string) => {
 };
 
 export const StudyHeader: React.FC<StudyHeaderProps> = ({
-  deck,
-  currentCardIndex,
-  totalCards,
-  studyMode,
-  isPinned,
-  isUnseenOnlyMode = false,
-  knownCount,
-  learningCount,
-  isDarkMode,
-  uiLanguage,
-  onToggleSidebar,
-  onChangeMode,
-  onTogglePin,
   onShuffle,
   onResetProgress,
-  onEditDeck,
   onDeleteDeck,
   onToggleUnseenOnly,
 }) => {
+  // 1. UI-стор
+  const uiLanguage = useUIStore((state) => state.uiLanguage);
+  const openEditor = useUIStore((state) => state.openEditor);
+  const toggleSidebar = useUIStore((state) => state.toggleSidebar);
+
+  // 2. Стор колод і прогресу
+  const decks = useDeckStore((state) => state.decks);
+  const activeDeckId = useDeckStore((state) => state.activeDeckId);
+  const progressMap = useDeckStore((state) => state.progressMap);
+  const deck = decks.find((d) => d.id === activeDeckId) || decks[0];
+
+  // 3. Стор сесії навчання
+  const currentCards = useStudyStore((state) => state.currentCards);
+  const currentCardIndex = useStudyStore((state) => state.currentCardIndex);
+  const studyMode = useStudyStore((state) => state.studyMode);
+  const isUnseenOnlyMode = useStudyStore((state) => state.isUnseenOnlyMode);
+  const setStudyMode = useStudyStore((state) => state.setStudyMode);
+
+  if (!deck) return null;
+
+  const totalCards = currentCards.length;
+
+  let knownCount = 0;
+  let learningCount = 0;
+
+  currentCards.forEach((card) => {
+    const status = progressMap[`${deck.id}_${card.id}`]?.status;
+    if (status === "known") knownCount++;
+    else if (status === "learning") learningCount++;
+  });
+
   const percentage =
     totalCards > 0 ? Math.round((knownCount / totalCards) * 100) : 0;
 
@@ -79,14 +81,13 @@ export const StudyHeader: React.FC<StudyHeaderProps> = ({
 
   return (
     <header className="w-full flex flex-col gap-4 mb-4">
-      {/* Головний контейнер: flex-col на мобільних, flex-row на md */}
       <div className="flex flex-col md:flex-row justify-between gap-3 md:gap-4">
         {/* ЛІВА ГРУПА: Гамбургер + Іконка + Текст + Опис */}
         <div className="flex flex-col gap-1 md:gap-0 flex-1 min-w-0">
           <div className="flex items-center gap-2.5 w-full">
             <button
               id="mobile-sidebar-toggle"
-              onClick={onToggleSidebar}
+              onClick={toggleSidebar}
               className="md:hidden p-2 -ml-2 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 transition-colors shrink-0"
               title="Open Decks"
             >
@@ -140,7 +141,7 @@ export const StudyHeader: React.FC<StudyHeaderProps> = ({
                 <>
                   <button
                     id="edit-deck-btn"
-                    onClick={onEditDeck}
+                    onClick={() => openEditor(deck)}
                     className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 transition-colors"
                     title={getTranslation(uiLanguage, "editDeck")}
                   >
@@ -160,17 +161,17 @@ export const StudyHeader: React.FC<StudyHeaderProps> = ({
             </div>
           </div>
 
-          {/* Опис: приховано на мобілках (hidden), показано на md і вище (md:block) */}
           <p className="hidden md:block text-xs text-gray-500 dark:text-gray-400 mt-1 break-words line-clamp-1 w-full">
             {deck.description}
           </p>
         </div>
       </div>
 
+      {/* Перемикач режимів */}
       <div className="flex w-full sm:w-auto items-center gap-1 p-1 rounded-2xl bg-gray-100 dark:bg-[#1e1f20] border border-gray-200/60 dark:border-gray-800">
         <button
           id="mode-classic-btn"
-          onClick={() => onChangeMode("classic")}
+          onClick={() => setStudyMode("classic")}
           className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
             studyMode === "classic"
               ? "bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 shadow-xs font-semibold"
@@ -185,7 +186,7 @@ export const StudyHeader: React.FC<StudyHeaderProps> = ({
 
         <button
           id="mode-reverse-btn"
-          onClick={() => onChangeMode("reverse")}
+          onClick={() => setStudyMode("reverse")}
           className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
             studyMode === "reverse"
               ? "bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400 shadow-xs font-semibold"
@@ -201,7 +202,7 @@ export const StudyHeader: React.FC<StudyHeaderProps> = ({
 
         <button
           id="mode-quiz-btn"
-          onClick={() => onChangeMode("quiz")}
+          onClick={() => setStudyMode("quiz")}
           className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all ${
             studyMode === "quiz"
               ? "bg-white dark:bg-gray-800 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold"
@@ -216,9 +217,8 @@ export const StudyHeader: React.FC<StudyHeaderProps> = ({
         </button>
       </div>
 
-      {/* Progress & Card Index Tracker */}
+      {/* Прогрес-бар і лічильник */}
       <div className="flex flex-col gap-1.5 pt-1">
-        {/* flex-row та flex-wrap змушують елементи триматися в одному рядку, поки вистачає місця */}
         <div className="flex flex-row flex-wrap items-center justify-between text-xs text-gray-500 dark:text-gray-400 font-medium gap-x-4 gap-y-2">
           <span className="whitespace-nowrap">
             {getTranslation(uiLanguage, "cardCount", {
@@ -241,7 +241,6 @@ export const StudyHeader: React.FC<StudyHeaderProps> = ({
           </div>
         </div>
 
-        {/* Multi-segmented Progress bar */}
         <div className="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2 overflow-hidden flex">
           <div
             className="bg-emerald-500 h-full transition-all duration-300"

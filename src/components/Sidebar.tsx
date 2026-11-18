@@ -13,48 +13,41 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { motion, AnimatePresence, Transition } from "motion/react";
+import { useUIStore } from "../store/uiStore";
+import { useDeckStore } from "../store/deckStore";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { DeckNavItem } from "./DeckNavItem";
-import { Deck } from "../types";
 import { calculateDeckStats } from "../utils/storage";
-import { Language, getTranslation } from "../utils/translations";
+import { getTranslation } from "../utils/translations";
 
 interface SidebarProps {
-  decks: Deck[];
-  activeDeckId: string | null;
-  pinnedIds: string[];
-  progressMap: Record<string, any>;
   isDarkMode: boolean;
-  isOpen: boolean;
-  uiLanguage: Language;
-  onLanguageChange: (lang: Language) => void;
-  onSelectDeck: (deckId: string) => void;
   onTogglePin: (deckId: string) => void;
-  onCreateDeck: () => void;
-  onToggleTheme: () => void;
-  onOpenStats: () => void;
   onExportData: () => void;
   onImportData: () => void;
-  onToggleSidebar: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
-  decks,
-  activeDeckId,
-  pinnedIds,
-  progressMap,
   isDarkMode,
-  isOpen,
-  uiLanguage,
-  onLanguageChange,
-  onSelectDeck,
   onTogglePin,
-  onCreateDeck,
   onExportData,
   onImportData,
-  onToggleSidebar,
-  onOpenStats,
 }) => {
+  // 1. Дістаємо UI-стейт та екшени
+  const isSidebarOpen = useUIStore((state) => state.isSidebarOpen);
+  const uiLanguage = useUIStore((state) => state.uiLanguage);
+  const setUiLanguage = useUIStore((state) => state.setUiLanguage);
+  const toggleSidebar = useUIStore((state) => state.toggleSidebar);
+  const toggleStats = useUIStore((state) => state.toggleStats);
+  const openEditor = useUIStore((state) => state.openEditor);
+
+  // 2. Дістаємо стейт колод та прогресу
+  const decks = useDeckStore((state) => state.decks);
+  const activeDeckId = useDeckStore((state) => state.activeDeckId);
+  const pinnedIds = useDeckStore((state) => state.pinnedIds);
+  const progressMap = useDeckStore((state) => state.progressMap);
+  const setActiveDeckId = useDeckStore((state) => state.setActiveDeckId);
+
   const [searchTerm, setSearchTerm] = useState("");
 
   const filteredDecks = decks.filter(
@@ -85,17 +78,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <div className="h-px bg-gray-200/70 dark:bg-gray-800/70 mx-3 my-3" />
   );
 
-  // Дуже плавні налаштування анімації
   const animConfig: Transition = { duration: 0.3, ease: [0.25, 1, 0.5, 1] };
   const smoothCss =
     "transition-all duration-300 ease-[cubic-bezier(0.25,1,0.5,1)]";
 
-  // ДОДАНО: Функція, яка вибирає колоду і ховає сайдбар на мобілках
   const handleDeckSelect = (deckId: string) => {
-    onSelectDeck(deckId);
-    // 1024px відповідає брейкпоінту lg у Tailwind
-    if (typeof window !== "undefined" && window.innerWidth < 1024 && isOpen) {
-      onToggleSidebar();
+    setActiveDeckId(deckId);
+    if (
+      typeof window !== "undefined" &&
+      window.innerWidth < 1024 &&
+      isSidebarOpen
+    ) {
+      toggleSidebar();
     }
   };
 
@@ -103,14 +97,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <>
       {/* Mobile & Tablet Backdrop */}
       <AnimatePresence>
-        {isOpen && (
+        {isSidebarOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={animConfig}
             className="lg:hidden fixed inset-0 bg-black/50 z-40 backdrop-blur-xs"
-            onClick={onToggleSidebar}
+            onClick={toggleSidebar}
           />
         )}
       </AnimatePresence>
@@ -122,19 +116,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
             ? "bg-[#131314] text-gray-200 border-gray-800"
             : "bg-[#f8f9fa] text-gray-800 border-gray-200"
         } ${
-          isOpen
+          isSidebarOpen
             ? "w-72 translate-x-0"
-            : // МАГІЯ ТУТ: додано w-72 для мобільних, щоб він не сплющувався при від'їзді
-              "w-72 -translate-x-full md:translate-x-0 md:w-16"
+            : "w-72 -translate-x-full md:translate-x-0 md:w-16"
         }`}
       >
         {/* Header / Logo & Toggle */}
         <div
           className={`flex items-center ${
-            isOpen ? "justify-between px-4" : "justify-center"
+            isSidebarOpen ? "justify-between px-4" : "justify-center"
           } py-4 border-b border-gray-200/50 dark:border-gray-800/80 min-h-[72px] ${smoothCss}`}
         >
-          {isOpen ? (
+          {isSidebarOpen ? (
             <>
               <div className="flex items-center gap-3 overflow-hidden">
                 <div className="flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-amber-400 text-white shadow-md shrink-0">
@@ -151,7 +144,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </div>
 
               <button
-                onClick={onToggleSidebar}
+                onClick={toggleSidebar}
                 className="p-1.5 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 hover:text-gray-900 dark:hover:text-gray-100 transition-colors hidden md:flex"
                 title="Згорнути панель"
               >
@@ -160,7 +153,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </>
           ) : (
             <button
-              onClick={onToggleSidebar}
+              onClick={toggleSidebar}
               className="p-2 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-500 hover:text-gray-900 dark:hover:text-gray-100 transition-all hidden md:flex"
               title="Розгорнути панель"
             >
@@ -169,11 +162,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
-        {/* Create Deck Action Button & Search (Only when open) */}
-        {isOpen && (
+        {/* Create Deck Action Button & Search */}
+        {isSidebarOpen && (
           <div className="p-3 space-y-3">
             <button
-              onClick={onCreateDeck}
+              onClick={() => openEditor()}
               className="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium text-sm shadow-md hover:shadow-lg transition-all transform active:scale-95"
             >
               <Plus className="w-4 h-4" />
@@ -204,10 +197,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Navigation list */}
         <div className="flex-1 overflow-y-auto px-2 pb-4 custom-scrollbar mt-2">
-          {/* Pinned Decks */}
           {pinnedDecks.length > 0 && (
             <div>
-              {isOpen && (
+              {isSidebarOpen && (
                 <div className="py-1 px-3 flex items-center gap-1.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">
                   <Pin className="w-3 h-3 text-amber-500" />
                   <span>{getTranslation(uiLanguage, "pinnedDecks")}</span>
@@ -220,7 +212,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     deck={deck}
                     isActive={deck.id === activeDeckId}
                     isPinned={true}
-                    isCollapsed={!isOpen}
+                    isCollapsed={!isSidebarOpen}
                     uiLanguage={uiLanguage}
                     isDarkMode={isDarkMode}
                     onSelect={() => handleDeckSelect(deck.id)}
@@ -234,7 +226,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           {/* Public Decks */}
           <div>
-            {isOpen && (
+            {isSidebarOpen && (
               <div className="py-1 px-3 flex items-center gap-1.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">
                 <Globe className="w-3 h-3 text-blue-500" />
                 <span>{getTranslation(uiLanguage, "publicDecks")}</span>
@@ -247,7 +239,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   deck={deck}
                   isActive={deck.id === activeDeckId}
                   isPinned={false}
-                  isCollapsed={!isOpen}
+                  isCollapsed={!isSidebarOpen}
                   uiLanguage={uiLanguage}
                   isDarkMode={isDarkMode}
                   onSelect={() => handleDeckSelect(deck.id)}
@@ -257,8 +249,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          {/* User Decks (Only when open) */}
-          {isOpen && (
+          {/* User Decks */}
+          {isSidebarOpen && (
             <>
               <Divider />
               <div>
@@ -284,7 +276,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         deck={deck}
                         isActive={deck.id === activeDeckId}
                         isPinned={false}
-                        isCollapsed={!isOpen}
+                        isCollapsed={!isSidebarOpen}
                         uiLanguage={uiLanguage}
                         isDarkMode={isDarkMode}
                         onSelect={() => handleDeckSelect(deck.id)}
@@ -302,9 +294,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div
           className={`p-3 border-t border-gray-200/50 dark:border-gray-800/80 flex flex-col gap-2 ${smoothCss}`}
         >
-          {isOpen && (
+          {isSidebarOpen && (
             <div
-              onClick={onOpenStats}
+              onClick={toggleStats}
               className={`p-2.5 rounded-2xl cursor-pointer transition-all border ${
                 isDarkMode
                   ? "bg-[#1e1f20] hover:bg-[#282a2c] border-gray-800"
@@ -331,12 +323,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           <div
             className={`flex items-center ${
-              isOpen
+              isSidebarOpen
                 ? "justify-between px-2.5 py-1.5 rounded-2xl bg-gray-100/80 dark:bg-gray-800/60 border border-gray-200/50 dark:border-gray-700/50 text-xs"
                 : "justify-center"
             } ${smoothCss}`}
           >
-            {isOpen && (
+            {isSidebarOpen && (
               <div className="flex items-center gap-1.5 text-gray-600 dark:text-gray-300 font-medium">
                 <Globe className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                 <span className="text-xs truncate">
@@ -346,14 +338,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
             )}
             <LanguageSwitcher
               currentLanguage={uiLanguage}
-              onLanguageChange={onLanguageChange}
-              isCollapsed={!isOpen}
+              onLanguageChange={setUiLanguage}
+              isCollapsed={!isSidebarOpen}
             />
           </div>
 
           <div
             className={`flex items-center ${
-              isOpen ? "justify-end gap-1 pt-1" : "flex-col gap-2"
+              isSidebarOpen ? "justify-end gap-1 pt-1" : "flex-col gap-2"
             } ${smoothCss}`}
           >
             <button

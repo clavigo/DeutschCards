@@ -1,5 +1,7 @@
 // src/pages/HomePage.tsx
 import { useState, useEffect } from "react";
+import { useUIStore } from "../store/uiStore";
+import { useStudyStore } from "../store/studyStore";
 import { calculateDeckStats, exportDataAsJSON } from "../utils/storage";
 import { Deck } from "../types";
 import { Sidebar } from "../components/Sidebar";
@@ -8,7 +10,7 @@ import { Flashcard as FlashcardComponent } from "../components/Flashcard";
 import { StudyModeQuiz } from "../components/StudyModeQuiz";
 import { DeckEditorModal } from "../components/DeckEditorModal";
 import { StatsModal } from "../components/StatsModal";
-import { Language, getTranslation } from "../utils/translations";
+import { getTranslation } from "../utils/translations";
 import {
   ChevronLeft,
   ChevronRight,
@@ -16,85 +18,64 @@ import {
   BookOpen,
   Plus,
 } from "lucide-react";
-import {
-  useKeyboardShortcuts,
-  useDecks,
-  useStudySession,
-  useToast,
-} from "../hooks";
+import { useKeyboardShortcuts, useDecks, useStudySession } from "../hooks";
 
 interface HomePageProps {
   isDarkMode: boolean;
-  onToggleTheme: () => void;
 }
 
-export const HomePage = ({ isDarkMode, onToggleTheme }: HomePageProps) => {
-  const [uiLanguage, setUiLanguage] = useState<Language>("uk");
+export const HomePage = ({ isDarkMode }: HomePageProps) => {
+  const uiLanguage = useUIStore((state) => state.uiLanguage);
+  const toastMessage = useUIStore((state) => state.toastMessage);
+  const isSidebarOpen = useUIStore((state) => state.isSidebarOpen);
 
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
-  const [isEditorOpen, setIsEditorOpen] = useState<boolean>(false);
-  const [deckToEdit, setDeckToEdit] = useState<Deck | null>(null);
-  const [isStatsOpen, setIsStatsOpen] = useState<boolean>(false);
-  // const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const isEditorOpen = useUIStore((state) => state.isEditorOpen);
+  const deckToEdit = useUIStore((state) => state.deckToEdit);
+  const isStatsOpen = useUIStore((state) => state.isStatsOpen);
+  const closeEditor = useUIStore((state) => state.closeEditor);
+  const toggleStats = useUIStore((state) => state.toggleStats);
 
-  const { toastMessage, showToast } = useToast();
+  const openEditor = useUIStore((state) => state.openEditor);
+
+  const toggleFlip = useStudyStore((state) => state.toggleFlip);
 
   const {
-    decks,
     activeDeck,
-    activeDeckId,
-    pinnedIds,
     progressMap,
-    setActiveDeckId,
     handleTogglePin,
     handleSaveDeck,
     handleDeleteDeck,
-    setProgressMap,
     handleImportFile,
     handleResetProgress,
-  } = useDecks({
-    uiLanguage,
-    onDeckReset: () => setCurrentCardIndex(0),
-  });
+  } = useDecks();
 
   const {
     currentCards,
     currentCardIndex,
     studyMode,
     isFlipped,
-    isUnseenOnlyMode,
-    setIsFlipped,
-    setCurrentCards,
-    setCurrentCardIndex,
-    setStudyMode,
     toggleUnseenOnlyMode,
     handleNextCard,
-    handlePrevCard,
     handleNextCardWithFlip,
     handlePrevCardWithFlip,
     handleShuffleCards,
     handleMarkStatus,
     handleToggleStar,
-  } = useStudySession({
-    activeDeck,
-    progressMap,
-    uiLanguage,
-    setProgressMap,
-    showToast,
-  });
+  } = useStudySession();
 
-  // // Завантаження карток при зміні колоди
-  // useEffect(() => {
-  //   if (activeDeck && activeDeck.cards) {
-  //     setCurrentCards(activeDeck.cards);
-  //     setCurrentCardIndex(0);
-  //     setIsFlipped(false);
-  //   } else {
-  //     setCurrentCards([]);
-  //     setCurrentCardIndex(0);
-  //     setIsFlipped(false);
-  //   }
-  // }, [activeDeckId, decks]);
+  useEffect(() => {
+    const isMobile = window.innerWidth < 1024;
+
+    if (isSidebarOpen && isMobile) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [isSidebarOpen]);
 
   // Гарячі клавіші тепер теж плавно перевертають картку назад без спойлерів
   useKeyboardShortcuts({
@@ -129,52 +110,20 @@ export const HomePage = ({ isDarkMode, onToggleTheme }: HomePageProps) => {
       )}
 
       <Sidebar
-        decks={decks}
-        activeDeckId={activeDeckId}
-        pinnedIds={pinnedIds}
-        progressMap={progressMap}
         isDarkMode={isDarkMode}
-        isOpen={isSidebarOpen}
-        uiLanguage={uiLanguage}
-        onLanguageChange={setUiLanguage}
-        onSelectDeck={(deckId) => setActiveDeckId(deckId)}
         onTogglePin={handleTogglePin}
-        onCreateDeck={() => {
-          setDeckToEdit(null);
-          setIsEditorOpen(true);
-        }}
-        onToggleTheme={onToggleTheme}
-        onOpenStats={() => setIsStatsOpen(true)}
         onExportData={exportDataAsJSON}
         onImportData={handleImportFile}
-        onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
       />
 
       <main className="flex-1 flex flex-col md:pl-24 lg:pl-8 min-w-0 max-w-5xl sm:mx-auto px-4 py-6 sm:px-8 overflow-x-hidden">
         {activeDeck ? (
           <>
             <StudyHeader
-              deck={activeDeck}
-              currentCardIndex={currentCardIndex}
-              totalCards={currentCards.length}
-              studyMode={studyMode}
-              isPinned={pinnedIds.includes(activeDeck.id)}
-              isUnseenOnlyMode={isUnseenOnlyMode}
-              onToggleUnseenOnly={toggleUnseenOnlyMode}
-              knownCount={stats.known}
-              learningCount={stats.learning}
-              isDarkMode={isDarkMode}
-              uiLanguage={uiLanguage}
-              onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
-              onChangeMode={(mode) => setStudyMode(mode)}
-              onTogglePin={() => handleTogglePin(activeDeck.id)}
               onShuffle={handleShuffleCards}
               onResetProgress={handleResetProgress}
-              onEditDeck={() => {
-                setDeckToEdit(activeDeck);
-                setIsEditorOpen(true);
-              }}
               onDeleteDeck={handleDeleteDeck}
+              onToggleUnseenOnly={toggleUnseenOnlyMode}
             />
 
             <div className="flex-1 flex flex-col items-center justify-center">
@@ -188,10 +137,7 @@ export const HomePage = ({ isDarkMode, onToggleTheme }: HomePageProps) => {
                     {getTranslation(uiLanguage, "emptyDeckPrompt")}
                   </p>
                   <button
-                    onClick={() => {
-                      setDeckToEdit(activeDeck);
-                      setIsEditorOpen(true);
-                    }}
+                    onClick={() => openEditor(activeDeck)}
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-blue-600 text-white font-medium text-xs shadow-md"
                   >
                     <Plus className="w-4 h-4" />{" "}
@@ -199,29 +145,14 @@ export const HomePage = ({ isDarkMode, onToggleTheme }: HomePageProps) => {
                   </button>
                 </div>
               ) : studyMode === "quiz" ? (
-                <StudyModeQuiz
-                  cards={currentCards}
-                  currentCardIndex={currentCardIndex}
-                  isDarkMode={isDarkMode}
-                  uiLanguage={uiLanguage}
-                  onMarkStatus={handleMarkStatus}
-                  onNext={handleNextCard}
-                />
+                <StudyModeQuiz />
               ) : currentCard ? (
                 <FlashcardComponent
-                  card={currentCard}
-                  mode={studyMode}
-                  deckType={activeDeck.type || "basic"}
+                  deckType={activeDeck.type}
                   status={currentProgress?.status || "unseen"}
                   isStarred={currentProgress?.starred || false}
-                  isDarkMode={isDarkMode}
-                  uiLanguage={uiLanguage}
-                  isFlipped={isFlipped}
-                  onToggleFlip={() => setIsFlipped((prev) => !prev)}
-                  onMarkStatus={handleMarkStatus}
                   onToggleStar={handleToggleStar}
-                  onNextWithFlip={handleNextCardWithFlip}
-                  onPrevWithFlip={handlePrevCardWithFlip}
+                  onMarkStatus={handleMarkStatus}
                 />
               ) : null}
 
@@ -267,26 +198,11 @@ export const HomePage = ({ isDarkMode, onToggleTheme }: HomePageProps) => {
       </main>
 
       {isEditorOpen && (
-        <DeckEditorModal
-          deckToEdit={deckToEdit}
-          isDarkMode={isDarkMode}
-          uiLanguage={uiLanguage}
-          onSave={handleSaveDeck}
-          onClose={() => {
-            setIsEditorOpen(false);
-            setDeckToEdit(null);
-          }}
-        />
+        <DeckEditorModal isDarkMode={isDarkMode} onSave={handleSaveDeck} />
       )}
 
       {isStatsOpen && (
-        <StatsModal
-          decks={decks}
-          progressMap={progressMap}
-          isDarkMode={isDarkMode}
-          uiLanguage={uiLanguage}
-          onClose={() => setIsStatsOpen(false)}
-        />
+        <StatsModal isDarkMode={isDarkMode} onClose={toggleStats} />
       )}
     </div>
   );

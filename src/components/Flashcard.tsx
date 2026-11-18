@@ -6,38 +6,26 @@ import { CheckCircle2, XCircle } from "lucide-react";
 import { FlashcardFront } from "./FlashcardFront";
 import { FlashcardBack } from "./FlashcardBack";
 
-import { Flashcard as FlashcardType, StudyMode, DeckType } from "../types";
+import { useUIStore } from "../store/uiStore";
+import { useStudyStore, ANIMATION_DURATION } from "../store/studyStore";
+import { DeckType } from "../types";
 import { speakGerman } from "../utils/speech";
-import {
-  Language,
-  getTranslation,
-  getLocalizedText,
-} from "../utils/translations";
-
-export const ANIMATION_DURATION = 0.45;
+import { getTranslation, getLocalizedText } from "../utils/translations";
 
 interface FlashcardProps {
-  card: FlashcardType;
-  mode: StudyMode;
-  deckType: DeckType;
+  deckType: DeckType | undefined;
   status?: "unseen" | "learning" | "known";
   isStarred?: boolean;
-  isDarkMode: boolean;
-  uiLanguage: Language;
-  isFlipped: boolean;
-  onToggleFlip: () => void;
-  onMarkStatus: (status: "learning" | "known") => void;
   onToggleStar: () => void;
-  onNextWithFlip: (action?: () => void) => void;
-  onPrevWithFlip?: (action?: () => void) => void;
+  onMarkStatus: (status: "learning" | "known") => void;
 }
 
 interface FlashcardFaceProps {
-  card: FlashcardType;
-  mode: StudyMode;
-  deckType: DeckType;
+  card: any;
+  mode: any;
+  deckType: DeckType | undefined;
   isDarkMode: boolean;
-  uiLanguage: Language;
+  uiLanguage: any;
   isGermanUI: boolean;
   translation: string;
   exampleTranslation: string;
@@ -46,19 +34,28 @@ interface FlashcardFaceProps {
 }
 
 export const Flashcard: React.FC<FlashcardProps> = ({
-  card,
-  mode,
   deckType,
   status = "unseen",
   isStarred = false,
-  isDarkMode,
-  uiLanguage,
-  isFlipped,
-  onToggleFlip,
-  onMarkStatus,
   onToggleStar,
-  onNextWithFlip,
+  onMarkStatus,
 }) => {
+  // 1. UI-стор
+  const uiLanguage = useUIStore((state) => state.uiLanguage);
+  const isDarkMode = useUIStore((state) => (state as any).isDarkMode ?? false);
+
+  // 2. Стор навчання (studyStore)
+  const cards = useStudyStore((state) => state.currentCards);
+  const currentCardIndex = useStudyStore((state) => state.currentCardIndex);
+  const studyMode = useStudyStore((state) => state.studyMode);
+  const isFlipped = useStudyStore((state) => state.isFlipped);
+  const toggleFlip = useStudyStore((state) => state.toggleFlip);
+  const nextCardWithFlip = useStudyStore((state) => state.nextCardWithFlip);
+
+  const card = cards[currentCardIndex];
+
+  if (!card) return null;
+
   const isGermanUI = uiLanguage === "de";
 
   const translation = getLocalizedText(card.translation, uiLanguage);
@@ -75,7 +72,7 @@ export const Flashcard: React.FC<FlashcardProps> = ({
 
   const faceProps: FlashcardFaceProps = {
     card,
-    mode,
+    mode: studyMode,
     deckType,
     isDarkMode,
     uiLanguage,
@@ -96,7 +93,7 @@ export const Flashcard: React.FC<FlashcardProps> = ({
 
         <div
           id="flashcard-container"
-          onClick={onToggleFlip}
+          onClick={toggleFlip}
           className="relative w-full h-full cursor-pointer select-none"
           style={{ perspective: 1200 }}
         >
@@ -133,7 +130,7 @@ export const Flashcard: React.FC<FlashcardProps> = ({
       <div className="flex items-stretch justify-between w-full max-w-md gap-2 sm:gap-3">
         <button
           id="mark-learning-btn"
-          onClick={() => onNextWithFlip(() => onMarkStatus("learning"))}
+          onClick={() => nextCardWithFlip(() => onMarkStatus("learning"))}
           className="flex-1 flex items-center justify-center gap-1.5 sm:gap-2 py-3 px-2 sm:px-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/80 font-medium text-xs sm:text-sm shadow-xs transition-transform active:scale-95"
         >
           <XCircle className="w-4 h-4 text-rose-500 shrink-0" />
@@ -144,7 +141,7 @@ export const Flashcard: React.FC<FlashcardProps> = ({
 
         <button
           id="mark-known-btn"
-          onClick={() => onNextWithFlip(() => onMarkStatus("known"))}
+          onClick={() => nextCardWithFlip(() => onMarkStatus("known"))}
           className="flex-1 flex items-center justify-center gap-1.5 sm:gap-2 py-3 px-2 sm:px-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 font-medium text-xs sm:text-sm shadow-xs transition-transform active:scale-95"
         >
           <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />

@@ -1,31 +1,20 @@
 import React, { useState, useEffect } from "react";
 import { CheckCircle2, XCircle, ArrowRight, Sparkles } from "lucide-react";
-import { Flashcard } from "../types";
-import {
-  Language,
-  getTranslation,
-  getLocalizedText,
-} from "../utils/translations";
+import { useUIStore } from "../store/uiStore";
+import { useStudyStore } from "../store/studyStore";
+import { getTranslation, getLocalizedText } from "../utils/translations";
 import { createClozeSentence } from "../utils/cloze";
 import confetti from "canvas-confetti";
 
-interface StudyModeQuizProps {
-  cards: Flashcard[];
-  currentCardIndex: number;
-  isDarkMode: boolean;
-  uiLanguage: Language;
-  onMarkStatus: (status: "learning" | "known") => void;
-  onNext: () => void;
-}
+export const StudyModeQuiz: React.FC = () => {
+  // 1. UI-стор
+  const uiLanguage = useUIStore((state) => state.uiLanguage);
 
-export const StudyModeQuiz: React.FC<StudyModeQuizProps> = ({
-  cards,
-  currentCardIndex,
-  isDarkMode,
-  uiLanguage,
-  onMarkStatus,
-  onNext,
-}) => {
+  // 2. Стор навчання (studyStore)
+  const cards = useStudyStore((state) => state.currentCards);
+  const currentCardIndex = useStudyStore((state) => state.currentCardIndex);
+  const nextCardWithFlip = useStudyStore((state) => state.nextCardWithFlip);
+
   const currentCard = cards[currentCardIndex];
   const [typedAnswer, setTypedAnswer] = useState("");
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -93,17 +82,12 @@ export const StudyModeQuiz: React.FC<StudyModeQuizProps> = ({
       option.trim().toLowerCase() === currentCard.german.trim().toLowerCase();
     setIsCorrect(correct);
 
-    // speakGerman(currentCard.german);
-
     if (correct) {
-      onMarkStatus("known");
       confetti({
         particleCount: 25,
         spread: 60,
         origin: { y: 0.7 },
       });
-    } else {
-      onMarkStatus("learning");
     }
   };
 
@@ -128,17 +112,13 @@ export const StudyModeQuiz: React.FC<StudyModeQuizProps> = ({
       (targetWithArticle !== null && normalizedInput === targetWithArticle);
 
     setIsCorrect(correct);
-    // speakGerman(currentCard.german);
 
     if (correct) {
-      onMarkStatus("known");
       confetti({
         particleCount: 30,
         spread: 70,
         origin: { y: 0.7 },
       });
-    } else {
-      onMarkStatus("learning");
     }
   };
 
@@ -185,7 +165,6 @@ export const StudyModeQuiz: React.FC<StudyModeQuizProps> = ({
             : getTranslation(uiLanguage, "howToSayInGerman")}
         </span>
 
-        {/* Якщо DE — показуємо речення з пропуском. Якщо UA/EN — показуємо переклад */}
         {isGermanUI ? (
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100 italic leading-relaxed">
             {clozeSentence ? `"${clozeSentence}"` : notes || currentCard.german}
@@ -211,9 +190,8 @@ export const StudyModeQuiz: React.FC<StudyModeQuizProps> = ({
             const isSelected = selectedOption === option;
             const isRightAnswer = option === currentCard.german;
 
-            let buttonStyle = isDarkMode
-              ? "bg-gray-800 hover:bg-gray-700 border-gray-700 text-gray-200"
-              : "bg-gray-50 hover:bg-gray-100 border-gray-200 text-gray-800";
+            let buttonStyle =
+              "bg-gray-50 hover:bg-gray-100 border-gray-200 text-gray-800";
 
             if (isAnswered) {
               if (isRightAnswer) {
@@ -339,7 +317,7 @@ export const StudyModeQuiz: React.FC<StudyModeQuizProps> = ({
           </div>
 
           <button
-            onClick={onNext}
+            onClick={() => nextCardWithFlip()}
             className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold text-sm shadow-md transition-all"
           >
             <span>{getTranslation(uiLanguage, "nextWord")}</span>

@@ -6,7 +6,7 @@ import { Language, getTranslation } from "../utils/translations";
 interface FlashcardFaceProps {
   card: FlashcardType;
   mode: StudyMode;
-  deckType: DeckType;
+  deckType: DeckType | undefined;
   isDarkMode: boolean;
   uiLanguage: Language;
   isGermanUI: boolean;

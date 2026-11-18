@@ -1,24 +1,24 @@
-import React from 'react';
-import { X, Award, CheckCircle2, BookOpen, Sparkles, BarChart2, Flame } from 'lucide-react';
-import { Deck } from '../types';
-import { calculateDeckStats } from '../utils/storage';
-import { Language, getTranslation } from '../utils/translations';
+import React from "react";
+import { X, Award } from "lucide-react";
+import { useDeckStore } from "../store/deckStore";
+import { useUIStore } from "../store/uiStore";
+import { calculateDeckStats } from "../utils/storage"; // якщо логіка залишилась там
+import { getTranslation } from "../utils/translations";
 
 interface StatsModalProps {
-  decks: Deck[];
-  progressMap: Record<string, any>;
-  isDarkMode: boolean;
-  uiLanguage: Language;
   onClose: () => void;
+  isDarkMode: boolean;
 }
 
 export const StatsModal: React.FC<StatsModalProps> = ({
-  decks,
-  progressMap,
-  isDarkMode,
-  uiLanguage,
   onClose,
+  isDarkMode,
 }) => {
+  // 3. Дістаємо необхідні дані з Zustand
+  const decks = useDeckStore((state) => state.decks);
+  const progressMap = useDeckStore((state) => state.progressMap);
+  const uiLanguage = useUIStore((state) => state.uiLanguage);
+
   let totalCards = 0;
   let totalKnown = 0;
   let totalLearning = 0;
@@ -31,15 +31,16 @@ export const StatsModal: React.FC<StatsModalProps> = ({
     return { deck, stats };
   });
 
-  const totalPercentage = totalCards > 0 ? Math.round((totalKnown / totalCards) * 100) : 0;
+  const totalPercentage =
+    totalCards > 0 ? Math.round((totalKnown / totalCards) * 100) : 0;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
       <div
         className={`w-full max-w-xl max-h-[85vh] flex flex-col rounded-3xl shadow-2xl border overflow-hidden transition-all ${
           isDarkMode
-            ? 'bg-[#1e1f20] text-gray-100 border-gray-800'
-            : 'bg-white text-gray-900 border-gray-200'
+            ? "bg-[#1e1f20] text-gray-100 border-gray-800"
+            : "bg-white text-gray-900 border-gray-200"
         }`}
       >
         {/* Header */}
@@ -49,9 +50,11 @@ export const StatsModal: React.FC<StatsModalProps> = ({
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold">{getTranslation(uiLanguage, 'statsTitle')}</h2>
+              <h2 className="text-lg font-bold">
+                {getTranslation(uiLanguage, "statsTitle")}
+              </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                {getTranslation(uiLanguage, 'statsSubtitle')}
+                {getTranslation(uiLanguage, "statsSubtitle")}
               </p>
             </div>
           </div>
@@ -70,39 +73,45 @@ export const StatsModal: React.FC<StatsModalProps> = ({
           <div className="grid grid-cols-3 gap-3">
             <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 text-center">
               <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 block mb-1">
-                {getTranslation(uiLanguage, 'learned')}
+                {getTranslation(uiLanguage, "learned")}
               </span>
               <span className="text-2xl sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-300">
                 {totalKnown}
               </span>
-              <span className="text-xs text-emerald-500 block">{getTranslation(uiLanguage, 'wordsCountSuffix')}</span>
+              <span className="text-xs text-emerald-500 block">
+                {getTranslation(uiLanguage, "wordsCountSuffix")}
+              </span>
             </div>
 
             <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 text-center">
               <span className="text-xs font-semibold text-amber-600 dark:text-amber-400 block mb-1">
-                {getTranslation(uiLanguage, 'learning')}
+                {getTranslation(uiLanguage, "learning")}
               </span>
               <span className="text-2xl sm:text-3xl font-extrabold text-amber-700 dark:text-amber-300">
                 {totalLearning}
               </span>
-              <span className="text-xs text-amber-500 block">{getTranslation(uiLanguage, 'wordsCountSuffix')}</span>
+              <span className="text-xs text-amber-500 block">
+                {getTranslation(uiLanguage, "wordsCountSuffix")}
+              </span>
             </div>
 
             <div className="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/80 text-center">
               <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
-                {getTranslation(uiLanguage, 'overallProgress')}
+                {getTranslation(uiLanguage, "overallProgress")}
               </span>
               <span className="text-2xl sm:text-3xl font-extrabold text-blue-700 dark:text-blue-300">
                 {totalPercentage}%
               </span>
-              <span className="text-xs text-blue-500 block">{getTranslation(uiLanguage, 'accuracySuffix')}</span>
+              <span className="text-xs text-blue-500 block">
+                {getTranslation(uiLanguage, "accuracySuffix")}
+              </span>
             </div>
           </div>
 
           {/* Detailed Deck Breakdown */}
           <div>
             <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">
-              {getTranslation(uiLanguage, 'progressPerDeck')}
+              {getTranslation(uiLanguage, "progressPerDeck")}
             </h3>
 
             <div className="space-y-3 max-h-60 overflow-y-auto pr-1 custom-scrollbar">
@@ -113,11 +122,13 @@ export const StatsModal: React.FC<StatsModalProps> = ({
                 >
                   <div className="flex items-center justify-between mb-1.5 text-xs font-medium">
                     <span className="flex items-center gap-1.5 text-gray-800 dark:text-gray-200">
-                      <span>{deck.icon || '📘'}</span>
+                      <span>{deck.icon || "📘"}</span>
                       <span className="font-bold">{deck.title}</span>
                     </span>
                     <span className="text-blue-600 dark:text-blue-400 font-bold">
-                      {stats.known}/{stats.total} {getTranslation(uiLanguage, 'wordsCountSuffix')} ({stats.percentage}%)
+                      {stats.known}/{stats.total}{" "}
+                      {getTranslation(uiLanguage, "wordsCountSuffix")} (
+                      {stats.percentage}%)
                     </span>
                   </div>
 
@@ -139,7 +150,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({
             onClick={onClose}
             className="px-5 py-2 rounded-xl bg-blue-600 text-white font-semibold text-xs shadow-md"
           >
-            {getTranslation(uiLanguage, 'close')}
+            {getTranslation(uiLanguage, "close")}
           </button>
         </div>
       </div>
