@@ -17,23 +17,21 @@ import { useUIStore } from "../store/uiStore";
 import { useDeckStore } from "../store/deckStore";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { DeckNavItem } from "./DeckNavItem";
-import { calculateDeckStats } from "../utils/storage";
+import { calculateDeckStats, exportDataAsJSON } from "../utils/storage";
 import { getTranslation } from "../utils/translations";
 
 interface SidebarProps {
   isDarkMode: boolean;
   onTogglePin: (deckId: string) => void;
-  onExportData: () => void;
   onImportData: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
   isDarkMode,
   onTogglePin,
-  onExportData,
   onImportData,
 }) => {
-  // 1. Дістаємо UI-стейт та екшени
+  // 1. UI-стор
   const isSidebarOpen = useUIStore((state) => state.isSidebarOpen);
   const uiLanguage = useUIStore((state) => state.uiLanguage);
   const setUiLanguage = useUIStore((state) => state.setUiLanguage);
@@ -41,7 +39,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const toggleStats = useUIStore((state) => state.toggleStats);
   const openEditor = useUIStore((state) => state.openEditor);
 
-  // 2. Дістаємо стейт колод та прогресу
+  // 2. Стор колод і прогресу
   const decks = useDeckStore((state) => state.decks);
   const activeDeckId = useDeckStore((state) => state.activeDeckId);
   const pinnedIds = useDeckStore((state) => state.pinnedIds);
@@ -50,17 +48,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const [searchTerm, setSearchTerm] = useState("");
 
+  const normalizedSearch = searchTerm.trim().toLowerCase();
   const filteredDecks = decks.filter(
     (d) =>
-      d.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      d.description.toLowerCase().includes(searchTerm.toLowerCase()),
+      d.title.toLowerCase().includes(normalizedSearch) ||
+      d.description.toLowerCase().includes(normalizedSearch),
   );
 
   const pinnedDecks = filteredDecks.filter((d) => pinnedIds.includes(d.id));
   const publicDecks = filteredDecks.filter(
     (d) => d.isPublic && !pinnedIds.includes(d.id),
   );
-
   const userDecks = filteredDecks.filter(
     (d) => !d.isPublic && !pinnedIds.includes(d.id),
   );
@@ -349,7 +347,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             } ${smoothCss}`}
           >
             <button
-              onClick={onExportData}
+              onClick={() => exportDataAsJSON()}
               className="p-2 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors"
               title={getTranslation(uiLanguage, "exportData")}
             >

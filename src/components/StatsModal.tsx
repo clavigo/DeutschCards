@@ -2,22 +2,18 @@ import React from "react";
 import { X, Award } from "lucide-react";
 import { useDeckStore } from "../store/deckStore";
 import { useUIStore } from "../store/uiStore";
-import { calculateDeckStats } from "../utils/storage"; // якщо логіка залишилась там
+import { calculateDeckStats } from "../utils/storage";
 import { getTranslation } from "../utils/translations";
 
 interface StatsModalProps {
-  onClose: () => void;
   isDarkMode: boolean;
 }
 
-export const StatsModal: React.FC<StatsModalProps> = ({
-  onClose,
-  isDarkMode,
-}) => {
-  // 3. Дістаємо необхідні дані з Zustand
+export const StatsModal: React.FC<StatsModalProps> = ({ isDarkMode }) => {
   const decks = useDeckStore((state) => state.decks);
   const progressMap = useDeckStore((state) => state.progressMap);
   const uiLanguage = useUIStore((state) => state.uiLanguage);
+  const toggleStats = useUIStore((state) => state.toggleStats);
 
   let totalCards = 0;
   let totalKnown = 0;
@@ -60,7 +56,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({
           </div>
 
           <button
-            onClick={onClose}
+            onClick={toggleStats}
             className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 hover:text-gray-600 transition-colors"
           >
             <X className="w-5 h-5" />
@@ -147,7 +143,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({
         {/* Footer */}
         <div className="px-6 py-4 border-t border-gray-200/60 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30 flex justify-end">
           <button
-            onClick={onClose}
+            onClick={toggleStats}
             className="px-5 py-2 rounded-xl bg-blue-600 text-white font-semibold text-xs shadow-md"
           >
             {getTranslation(uiLanguage, "close")}

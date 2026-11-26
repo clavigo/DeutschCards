@@ -1,5 +1,6 @@
 import React from "react";
 import { Volume2, RotateCw, Sparkles } from "lucide-react";
+import { useStudyStore } from "../store/studyStore";
 import { Flashcard as FlashcardType, StudyMode, DeckType } from "../types";
 import { Language, getTranslation } from "../utils/translations";
 
@@ -28,9 +29,13 @@ export const FlashcardBack: React.FC<FlashcardFaceProps> = ({
   notes,
   onPlayAudio,
 }) => {
+  const isFlipped = useStudyStore((state) => state.isFlipped);
+
   return (
     <div
-      className={`absolute inset-0 w-full h-full rounded-3xl p-3.5 sm:p-6 md:p-8 flex flex-col justify-between rotate-y-180 backface-hidden overflow-hidden ${
+      className={`absolute inset-0 w-full h-full rounded-3xl p-3.5 sm:p-6 md:p-8 flex flex-col justify-between backface-hidden overflow-hidden ${
+        !isFlipped ? "pointer-events-none" : ""
+      } ${
         isDarkMode
           ? "bg-gradient-to-br from-[#1e1f20] to-[#252729] text-gray-100"
           : "bg-gradient-to-br from-white to-blue-50/40 text-gray-800"
@@ -38,7 +43,7 @@ export const FlashcardBack: React.FC<FlashcardFaceProps> = ({
       style={{
         backfaceVisibility: "hidden",
         WebkitBackfaceVisibility: "hidden",
-        transform: "rotateY(180deg) translateZ(0)", // зверніть увагу на rotateY(180deg) разом із translateZ
+        transform: "rotateY(180deg) translateZ(0)",
       }}
     >
       {/* Top Back Info */}

@@ -10,7 +10,7 @@ export const INITIAL_DECKS: Deck[] = [
     type: "grammar",
     category: "Grammatik",
     isPublic: true,
-    isPinned: true,
+    isPinned: false,
     createdAt: Date.now() - 1000000,
     updatedAt: Date.now() - 1000000,
     cards: [
@@ -1226,7 +1226,7 @@ export const INITIAL_DECKS: Deck[] = [
     type: "nouns",
     category: "Das Wichtigste",
     isPublic: true,
-    isPinned: true,
+    isPinned: false,
     createdAt: Date.now() - 900000,
     updatedAt: Date.now() - 900000,
     cards: [
@@ -1596,6 +1596,797 @@ export const INITIAL_DECKS: Deck[] = [
         exampleTranslation: {
           uk: "Потяг відправляється з 4-ї колії.",
           en: "The train departs from platform 4.",
+        },
+        partOfSpeech: "noun",
+      },
+    ],
+  },
+
+  {
+    id: "leben_in_deutschland_politik_geschichte",
+    title: "Politik, Recht und Geschichte (Leben in Deutschland)",
+    description:
+      "Wichtige Begriffe aus dem Orientierungskurs zu den Themen Politik, Verfassung, Gewaltenteilung und deutsche Geschichte (B1)",
+    icon: "🇩🇪",
+    type: "grammar",
+    category: "Leben in Deutschland",
+    isPublic: true,
+    isPinned: false,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    cards: [
+      // --- З фотографій: Держава, право та конституція ---
+      {
+        id: "lid_1",
+        german: "Gewaltenteilung",
+        article: "die",
+        plural: "-en",
+        translation: {
+          uk: "поділ влади",
+          en: "separation of powers",
+        },
+        exampleGerman:
+          "Die Gewaltenteilung verhindert den Missbrauch von politischer Macht.",
+        exampleTranslation: {
+          uk: "Поділ влади запобігає зловживанню політичною владою.",
+          en: "The separation of powers prevents the abuse of political power.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_2",
+        german: "Verfassung",
+        article: "die",
+        plural: "-en",
+        translation: {
+          uk: "конституція",
+          en: "constitution",
+        },
+        exampleGerman: "Die deutsche Verfassung heißt Grundgesetz.",
+        exampleTranslation: {
+          uk: "Німецька конституція називається Основним законом.",
+          en: "The German constitution is called the Basic Law.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_3",
+        german: "Grundsatz",
+        article: "der",
+        plural: '"-e (Grundsätze)',
+        translation: {
+          uk: "принцип / засада",
+          en: "principle",
+        },
+        exampleGerman:
+          "Die Demokratie ist ein wichtiger Grundsatz in Deutschland.",
+        exampleTranslation: {
+          uk: "Демократія є важливим принципом у Німеччині.",
+          en: "Democracy is an important principle in Germany.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_4",
+        german: "Recht",
+        article: "das",
+        plural: "-e",
+        translation: {
+          uk: "право / закон",
+          en: "right / law",
+        },
+        exampleGerman: "Jeder Bürger hat das Recht auf freie Meinungsäußerung.",
+        exampleTranslation: {
+          uk: "Кожен громадянин має право на вільне вираження думок.",
+          en: "Every citizen has the right to freedom of expression.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_5",
+        german: "Pflicht",
+        article: "die",
+        plural: "-en",
+        translation: {
+          uk: "обов'язок",
+          en: "duty / obligation",
+        },
+        exampleGerman: "In Deutschland gibt es eine allgemeine Schulpflicht.",
+        exampleTranslation: {
+          uk: "У Німеччині існує загальний шкільний обов'язок.",
+          en: "In Germany, there is compulsory school attendance.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_6",
+        german: "gleichberechtigt",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "рівноправний / на рівних правах",
+          en: "having equal rights",
+        },
+        exampleGerman:
+          "Männer und Frauen sind vor dem Gesetz gleichberechtigt.",
+        exampleTranslation: {
+          uk: "Чоловіки та жінки рівноправні перед законом.",
+          en: "Men and women have equal rights before the law.",
+        },
+        partOfSpeech: "adjective",
+      },
+      {
+        id: "lid_7",
+        german: "unantastbar",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "недоторканний",
+          en: "inviolable",
+        },
+        exampleGerman: "Die Würde des Menschen ist unantastbar.",
+        exampleTranslation: {
+          uk: "Людська гідність є недоторканною.",
+          en: "Human dignity is inviolable.",
+        },
+        partOfSpeech: "adjective",
+        notes: {
+          uk: "Artikel 1 des Grundgesetzes",
+          en: "Article 1 of the Basic Law",
+        },
+      },
+      {
+        id: "lid_8",
+        german: "einschränken",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "обмежувати",
+          en: "to restrict / limit",
+        },
+        exampleGerman:
+          "Grundrechte dürfen nur durch ein Gesetz eingeschränkt werden.",
+        exampleTranslation: {
+          uk: "Основні права можуть бути обмежені лише законом.",
+          en: "Fundamental rights may only be restricted by law.",
+        },
+        partOfSpeech: "verb",
+      },
+      {
+        id: "lid_9",
+        german: "abschaffen",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "скасовувати / ліквідовувати",
+          en: "to abolish",
+        },
+        exampleGerman: "Die Todesstrafe wurde in Deutschland abgeschafft.",
+        exampleTranslation: {
+          uk: "Смертну кару в Німеччині було скасовано.",
+          en: "The death penalty was abolished in Germany.",
+        },
+        partOfSpeech: "verb",
+      },
+      {
+        id: "lid_10",
+        german: "sich äußern zu",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "висловлювати думку щодо чогось",
+          en: "to express an opinion on",
+        },
+        exampleGerman: "Jeder darf sich frei zur Politik äußern.",
+        exampleTranslation: {
+          uk: "Кожен може вільно висловлюватися щодо політики.",
+          en: "Everyone may express their opinion freely on politics.",
+        },
+        partOfSpeech: "verb",
+        notes: {
+          uk: "sich äußern zu + Dativ",
+          en: "sich äußern zu + Dative",
+        },
+      },
+      {
+        id: "lid_11",
+        german: "Bundestag",
+        article: "der",
+        plural: "-e",
+        translation: {
+          uk: "Бундестаг (федеральний парламент)",
+          en: "Bundestag (federal parliament)",
+        },
+        exampleGerman: "Der Bundestag tagt im Reichstagsgebäude in Berlin.",
+        exampleTranslation: {
+          uk: "Бундестаг засідає в будівлі Рейхстагу в Берліні.",
+          en: "The Bundestag meets in the Reichstag building in Berlin.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_12",
+        german: "Reichstagsgebäude",
+        article: "das",
+        plural: "-",
+        translation: {
+          uk: "будівля Рейхстагу",
+          en: "Reichstag building",
+        },
+        exampleGerman:
+          "Das Reichstagsgebäude ist der Sitz des Deutschen Bundestages.",
+        exampleTranslation: {
+          uk: "Будівля Рейхстагу є місцем засідань німецького Бундестагу.",
+          en: "The Reichstag building is the seat of the German Bundestag.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_13",
+        german: "Legislative",
+        article: "die",
+        plural: "",
+        translation: {
+          uk: "законодавча влада",
+          en: "legislative branch",
+        },
+        exampleGerman: "Die Legislative ist die gesetzgebende Gewalt.",
+        exampleTranslation: {
+          uk: "Легіслатива — це законодавча влада.",
+          en: "The legislature is the law-making power.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_14",
+        german: "Exekutive",
+        article: "die",
+        plural: "",
+        translation: {
+          uk: "виконавча влада",
+          en: "executive branch",
+        },
+        exampleGerman: "Zur Exekutive gehören die Regierung und die Polizei.",
+        exampleTranslation: {
+          uk: "До виконавчої влади належать уряд і поліція.",
+          en: "The government and the police belong to the executive branch.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_15",
+        german: "Judikative",
+        article: "die",
+        plural: "",
+        translation: {
+          uk: "судова влада",
+          en: "judicial branch",
+        },
+        exampleGerman:
+          "Gerichte bilden die Judikative und kontrollieren die Gesetze.",
+        exampleTranslation: {
+          uk: "Суди утворюють судову владу та контролюють дотримання законів.",
+          en: "Courts form the judiciary and monitor compliance with laws.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_16",
+        german: "Abstimmung",
+        article: "die",
+        plural: "-en",
+        translation: {
+          uk: "голосування",
+          en: "vote / ballot",
+        },
+        exampleGerman:
+          "Nach der Diskussion fand eine Abstimmung im Parlament statt.",
+        exampleTranslation: {
+          uk: "Після обговорення в парламенті відбулося голосування.",
+          en: "After the discussion, a vote took place in parliament.",
+        },
+        partOfSpeech: "noun",
+        notes: {
+          uk: "Ідіома з фото: 'Abstimmung mit den Füßen' (голосування ногами — масова втеча з країни, напр. з НДР)",
+          en: "Idiom from notes: 'voting with one's feet' (mass emigration, e.g. from the GDR)",
+        },
+      },
+
+      // --- З фотографій: Військова справа, опір та безпека ---
+      {
+        id: "lid_17",
+        german: "Widerstand",
+        article: "der",
+        plural: '"-e (Widerstände)',
+        translation: {
+          uk: "опір / спротив",
+          en: "resistance",
+        },
+        exampleGerman: "Es gab mutigen Widerstand gegen die NS-Diktatur.",
+        exampleTranslation: {
+          uk: "Існував мужній опір проти нацистської диктатури.",
+          en: "There was courageous resistance against the Nazi dictatorship.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_18",
+        german: "sich wehren gegen",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "захищатися від / чинити опір",
+          en: "to defend oneself against / resist",
+        },
+        exampleGerman: "Die Bürger wehrten sich gegen die Ungerechtigkeit.",
+        exampleTranslation: {
+          uk: "Громадяни чинили опір несправедливості.",
+          en: "The citizens defended themselves against the injustice.",
+        },
+        partOfSpeech: "verb",
+        notes: {
+          uk: "sich wehren gegen + Akkusativ",
+          en: "sich wehren gegen + Accusative",
+        },
+      },
+      {
+        id: "lid_19",
+        german: "Abwehr",
+        article: "die",
+        plural: "-en",
+        translation: {
+          uk: "оборона / захист",
+          en: "defense",
+        },
+        exampleGerman: "Die Armee ist für die Abwehr von Angriffen zuständig.",
+        exampleTranslation: {
+          uk: "Армія відповідає за оборону від нападів.",
+          en: "The army is responsible for defending against attacks.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_20",
+        german: "Angriff",
+        article: "der",
+        plural: "-e",
+        translation: {
+          uk: "напад / атака",
+          en: "attack",
+        },
+        exampleGerman:
+          "Der Angriff auf das Nachbarland begann am frühen Morgen.",
+        exampleTranslation: {
+          uk: "Напад на сусідню країну розпочався рано-вранці.",
+          en: "The attack on the neighboring country began early in the morning.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_21",
+        german: "Bundeswehr",
+        article: "die",
+        plural: "",
+        translation: {
+          uk: "Бундесвер (збройні сили сучасної ФРН)",
+          en: "Bundeswehr (German armed forces)",
+        },
+        exampleGerman: "Die Bundeswehr wurde im Jahr 1955 gegründet.",
+        exampleTranslation: {
+          uk: "Бундесвер був заснований у 1955 році.",
+          en: "The Bundeswehr was founded in 1955.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_22",
+        german: "Wehrmacht",
+        article: "die",
+        plural: "",
+        translation: {
+          uk: "Вермахт (збройні сили нацистської Німеччини 1935–1945)",
+          en: "Wehrmacht (armed forces of Nazi Germany)",
+        },
+        exampleGerman:
+          "Die Wehrmacht war die Armee Deutschlands während des Zweiten Weltkriegs.",
+        exampleTranslation: {
+          uk: "Вермахт був армією Німеччини під час Другої світової війни.",
+          en: "The Wehrmacht was Germany's army during World War II.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_23",
+        german: "Luftwaffe",
+        article: "die",
+        plural: "-n",
+        translation: {
+          uk: "військово-повітряні сили (ВПС)",
+          en: "air force",
+        },
+        exampleGerman: "Die Luftwaffe schützt den Luftraum des Landes.",
+        exampleTranslation: {
+          uk: "Військово-повітряні сили захищають повітряний простір країни.",
+          en: "The air force protects the country's airspace.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_24",
+        german: "Heer",
+        article: "das",
+        plural: "-e",
+        translation: {
+          uk: "сухопутні війська / військо",
+          en: "army / ground forces",
+        },
+        exampleGerman: "Das Heer ist der größte Teil der Streitkräfte.",
+        exampleTranslation: {
+          uk: "Сухопутні війська є найбільшою частиною збройних сил.",
+          en: "The army is the largest part of the armed forces.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_25",
+        german: "Marine",
+        article: "die",
+        plural: "-n",
+        translation: {
+          uk: "військово-морський флот (ВМС)",
+          en: "navy",
+        },
+        exampleGerman:
+          "Die Marine hat viele Stützpunkte an der Nord- und Ostsee.",
+        exampleTranslation: {
+          uk: "Військово-морський флот має багато баз на Північному та Балтійському морях.",
+          en: "The navy has many bases on the North and Baltic Seas.",
+        },
+        partOfSpeech: "noun",
+      },
+
+      // --- З фотографій: Історія та валюти Німеччини ---
+      {
+        id: "lid_26",
+        german: "Volksaufstand",
+        article: "der",
+        plural: '"-e (Volksaufstände)',
+        translation: {
+          uk: "народне повстання",
+          en: "popular uprising",
+        },
+        exampleGerman:
+          "Am 17. Juni 1953 gab es einen Volksaufstand in der DDR.",
+        exampleTranslation: {
+          uk: "17 червня 1953 року в НДР відбулося народне повстання.",
+          en: "On June 17, 1953, there was a popular uprising in the GDR.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_27",
+        german: "Befreiungskrieg",
+        article: "der",
+        plural: "-e",
+        translation: {
+          uk: "визвольна війна",
+          en: "war of liberation",
+        },
+        exampleGerman:
+          "Die Befreiungskriege gegen Napoleon fanden von 1813 bis 1815 statt.",
+        exampleTranslation: {
+          uk: "Визвольні війни проти Наполеона тривали з 1813 по 1815 рік.",
+          en: "The Wars of Liberation against Napoleon took place from 1813 to 1815.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_28",
+        german: "Zwangsarbeit",
+        article: "die",
+        plural: "-en",
+        translation: {
+          uk: "примусова праця",
+          en: "forced labor",
+        },
+        exampleGerman: "Zwangsarbeit ist laut dem Grundgesetz streng verboten.",
+        exampleTranslation: {
+          uk: "Примусова праця суворо заборонена згідно з Основним законом.",
+          en: "Forced labor is strictly prohibited under the Basic Law.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_29",
+        german: "Prügelstrafe",
+        article: "die",
+        plural: "-n",
+        translation: {
+          uk: "тілесне покарання (побиття)",
+          en: "corporal punishment",
+        },
+        exampleGerman:
+          "Die Prügelstrafe an Schulen wurde in Deutschland abgeschafft.",
+        exampleTranslation: {
+          uk: "Тілесні покарання в школах Німеччини були скасовані.",
+          en: "Corporal punishment in schools was abolished in Germany.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_30",
+        german: "Währung",
+        article: "die",
+        plural: "-en",
+        translation: {
+          uk: "валюта",
+          en: "currency",
+        },
+        exampleGerman:
+          "Seit 2002 ist der Euro die offizielle Währung in Deutschland.",
+        exampleTranslation: {
+          uk: "З 2002 року євро є офіційною валютою в Німеччині.",
+          en: "Since 2002, the euro has been the official currency in Germany.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_31",
+        german: "Reichsmark",
+        article: "die",
+        plural: "-",
+        translation: {
+          uk: "рейхсмарка (валюта Німеччини 1924–1948)",
+          en: "Reichsmark (German currency 1924–1948)",
+        },
+        exampleGerman:
+          "Vor der Währungsreform 1948 bezahlte man mit der Reichsmark.",
+        exampleTranslation: {
+          uk: "До грошової реформи 1948 року розраховувалися рейхсмаркою.",
+          en: "Before the 1948 currency reform, people paid with the Reichsmark.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_32",
+        german: "D-Mark",
+        article: "die",
+        plural: "-",
+        translation: {
+          uk: "німецька марка (1948–2001)",
+          en: "Deutsche Mark (1948–2001)",
+        },
+        exampleGerman:
+          "Die D-Mark war ein Symbol für das deutsche Wirtschaftswunder.",
+        exampleTranslation: {
+          uk: "Німецька марка була символом німецького економічного дива.",
+          en: "The Deutsche Mark was a symbol of the German economic miracle.",
+        },
+        partOfSpeech: "noun",
+      },
+
+      // --- Базові обов'язкові слова для Leben in Deutschland ---
+      {
+        id: "lid_33",
+        german: "Grundgesetz",
+        article: "das",
+        plural: "-e",
+        translation: {
+          uk: "Основний закон (Конституція ФРН)",
+          en: "Basic Law (German Constitution)",
+        },
+        exampleGerman: "Das Grundgesetz trat am 23. Mai 1949 in Kraft.",
+        exampleTranslation: {
+          uk: "Основний закон набув чинності 23 травня 1949 року.",
+          en: "The Basic Law came into force on May 23, 1949.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_34",
+        german: "Demokratie",
+        article: "die",
+        plural: "-n",
+        translation: {
+          uk: "демократія",
+          en: "democracy",
+        },
+        exampleGerman:
+          "In einer Demokratie geht alle Staatsgewalt vom Volke aus.",
+        exampleTranslation: {
+          uk: "У демократії вся державна влада походить від народу.",
+          en: "In a democracy, all state authority emanates from the people.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_35",
+        german: "Rechtsstaat",
+        article: "der",
+        plural: "-en",
+        translation: {
+          uk: "правова держава",
+          en: "constitutional state / rule of law",
+        },
+        exampleGerman:
+          "Deutschland ist ein demokratischer und sozialer Rechtsstaat.",
+        exampleTranslation: {
+          uk: "Німеччина є демократичною та соціальною правовою державою.",
+          en: "Germany is a democratic and social constitutional state.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_36",
+        german: "Bundesland",
+        article: "das",
+        plural: '"-er (Bundesländer)',
+        translation: {
+          uk: "федеральна земля",
+          en: "federal state",
+        },
+        exampleGerman:
+          "Die Bundesrepublik Deutschland besteht aus 16 Bundesländern.",
+        exampleTranslation: {
+          uk: "Федеративна Республіка Німеччина складається з 16 федеральних земель.",
+          en: "The Federal Republic of Germany consists of 16 federal states.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_37",
+        german: "Wahl",
+        article: "die",
+        plural: "-en",
+        translation: {
+          uk: "вибори",
+          en: "election",
+        },
+        exampleGerman:
+          "Wahlen in Deutschland sind allgemein, unmittelbar, frei, gleich und geheim.",
+        exampleTranslation: {
+          uk: "Вибори в Німеччині є загальними, прямими, вільними, рівними та таємними.",
+          en: "Elections in Germany are general, direct, free, equal, and secret.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_38",
+        german: "Bundeskanzler",
+        article: "der",
+        plural: "-",
+        translation: {
+          uk: "федеральний канцлер (голова уряду)",
+          en: "Federal Chancellor",
+        },
+        exampleGerman:
+          "Der Bundeskanzler bestimmt die Richtlinien der Politik.",
+        exampleTranslation: {
+          uk: "Федеральний канцлер визначає основні напрямки політики.",
+          en: "The Federal Chancellor determines the general guidelines of policy.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_39",
+        german: "Bundespräsident",
+        article: "der",
+        plural: "-en",
+        translation: {
+          uk: "федеральний президент (глава держави)",
+          en: "Federal President",
+        },
+        exampleGerman:
+          "Der Bundespräsident repräsentiert Deutschland nach außen.",
+        exampleTranslation: {
+          uk: "Федеральний президент представляє Німеччину на міжнародній арені.",
+          en: "The Federal President represents Germany abroad.",
+        },
+        partOfSpeech: "noun",
+        notes: {
+          uk: "N-Deklination (der Bundespräsident, den Bundespräsidenten)",
+          en: "N-Declension (der Bundespräsident, den Bundespräsidenten)",
+        },
+      },
+      {
+        id: "lid_40",
+        german: "Bundesrat",
+        article: "der",
+        plural: '"-e (Bundesräte)',
+        translation: {
+          uk: "Бундесрат (представництво федеральних земель)",
+          en: "Bundesrat (Federal Council)",
+        },
+        exampleGerman:
+          "Im Bundesrat vertreten die Landesregierungen ihre Bundesländer.",
+        exampleTranslation: {
+          uk: "У Бундесраті земельні уряди представляють свої федеральні землі.",
+          en: "In the Bundesrat, the state governments represent their federal states.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_41",
+        german: "Wiedervereinigung",
+        article: "die",
+        plural: "-en",
+        translation: {
+          uk: "возз'єднання (Німеччини 3 жовтня 1990 року)",
+          en: "reunification",
+        },
+        exampleGerman:
+          "Am 3. Oktober feiert Deutschland den Tag der Deutschen Einheit nach der Wiedervereinigung.",
+        exampleTranslation: {
+          uk: "3 жовтня Німеччина святкує День німецької єдності після возз'єднання.",
+          en: "On October 3, Germany celebrates German Unity Day following reunification.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_42",
+        german: "Mauerfall",
+        article: "der",
+        plural: '"-e (Mauerfälle)',
+        translation: {
+          uk: "падіння Берлінського муру (9 листопада 1989 року)",
+          en: "fall of the Berlin Wall",
+        },
+        exampleGerman:
+          "Der Mauerfall am 9. November 1989 beendete die Teilung Berlins.",
+        exampleTranslation: {
+          uk: "Падіння муру 9 листопада 1989 року поклало край поділу Берліна.",
+          en: "The fall of the Wall on November 9, 1989, ended the division of Berlin.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_43",
+        german: "Besatzungszone",
+        article: "die",
+        plural: "-n",
+        translation: {
+          uk: "окупаційна зона (після 1945 року)",
+          en: "occupation zone",
+        },
+        exampleGerman:
+          "Nach 1945 wurde Deutschland in vier Besatzungszonen aufgeteilt.",
+        exampleTranslation: {
+          uk: "Після 1945 року Німеччину поділили на чотири окупаційні зони.",
+          en: "After 1945, Germany was divided into four occupation zones.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_44",
+        german: "Wirtschaftswunder",
+        article: "das",
+        plural: "-",
+        translation: {
+          uk: "економічне диво (1950-ті роки у ФРН)",
+          en: "economic miracle",
+        },
+        exampleGerman:
+          "Das Wirtschaftswunder führte in den 1950er Jahren zu großem Wohlstand in Westdeutschland.",
+        exampleTranslation: {
+          uk: "Економічне диво призвело до значного добробуту в Західній Німеччині у 1950-х роках.",
+          en: "The economic miracle led to great prosperity in West Germany in the 1950s.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_45",
+        german: "Meinungsfreiheit",
+        article: "die",
+        plural: "-en",
+        translation: {
+          uk: "свобода слова / свобода вираження поглядів",
+          en: "freedom of speech / opinion",
+        },
+        exampleGerman:
+          "Die Meinungsfreiheit und die Pressefreiheit sind wichtige Grundrechte.",
+        exampleTranslation: {
+          uk: "Свобода слова та свобода преси є важливими основними правами.",
+          en: "Freedom of speech and freedom of the press are important fundamental rights.",
         },
         partOfSpeech: "noun",
       },

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useStudyStore } from "../store/studyStore";
 
 interface ShortcutHandlers {
   onNext: () => void;
@@ -15,6 +16,7 @@ export const useKeyboardShortcuts = ({
   onMarkLearning,
   isDisabled,
 }: ShortcutHandlers) => {
+  const toggleFlip = useStudyStore((state) => state.toggleFlip);
   // Keyboard Shortcuts Listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -35,7 +37,10 @@ export const useKeyboardShortcuts = ({
       } else if (e.code === "ArrowUp") {
         onMarkKnown();
       } else if (e.code === "ArrowDown") {
-        onMarkLearning;
+        onMarkLearning();
+      } else if (e.code === "Space") {
+        e.preventDefault();
+        toggleFlip();
       }
     };
 

@@ -1,9 +1,7 @@
-// src/pages/HomePage.tsx
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useUIStore } from "../store/uiStore";
 import { useStudyStore } from "../store/studyStore";
-import { calculateDeckStats, exportDataAsJSON } from "../utils/storage";
-import { Deck } from "../types";
+import { calculateDeckStats } from "../utils/storage";
 import { Sidebar } from "../components/Sidebar";
 import { StudyHeader } from "../components/StudyHeader";
 import { Flashcard as FlashcardComponent } from "../components/Flashcard";
@@ -30,14 +28,9 @@ export const HomePage = ({ isDarkMode }: HomePageProps) => {
   const isSidebarOpen = useUIStore((state) => state.isSidebarOpen);
 
   const isEditorOpen = useUIStore((state) => state.isEditorOpen);
-  const deckToEdit = useUIStore((state) => state.deckToEdit);
   const isStatsOpen = useUIStore((state) => state.isStatsOpen);
-  const closeEditor = useUIStore((state) => state.closeEditor);
-  const toggleStats = useUIStore((state) => state.toggleStats);
 
   const openEditor = useUIStore((state) => state.openEditor);
-
-  const toggleFlip = useStudyStore((state) => state.toggleFlip);
 
   const {
     activeDeck,
@@ -53,9 +46,7 @@ export const HomePage = ({ isDarkMode }: HomePageProps) => {
     currentCards,
     currentCardIndex,
     studyMode,
-    isFlipped,
     toggleUnseenOnlyMode,
-    handleNextCard,
     handleNextCardWithFlip,
     handlePrevCardWithFlip,
     handleShuffleCards,
@@ -92,10 +83,6 @@ export const HomePage = ({ isDarkMode }: HomePageProps) => {
     activeDeck && currentCard ? `${activeDeck.id}_${currentCard.id}` : "";
   const currentProgress = progressMap[cardKey];
 
-  const stats = activeDeck
-    ? calculateDeckStats(activeDeck, progressMap)
-    : { total: 0, known: 0, learning: 0, unseen: 0, percentage: 0 };
-
   return (
     <div
       className={`min-h-[100dvh] overflow-x-hidden flex flex-col sm:flex-row font-sans transition-colors duration-300 ${
@@ -112,7 +99,6 @@ export const HomePage = ({ isDarkMode }: HomePageProps) => {
       <Sidebar
         isDarkMode={isDarkMode}
         onTogglePin={handleTogglePin}
-        onExportData={exportDataAsJSON}
         onImportData={handleImportFile}
       />
 
@@ -201,9 +187,7 @@ export const HomePage = ({ isDarkMode }: HomePageProps) => {
         <DeckEditorModal isDarkMode={isDarkMode} onSave={handleSaveDeck} />
       )}
 
-      {isStatsOpen && (
-        <StatsModal isDarkMode={isDarkMode} onClose={toggleStats} />
-      )}
+      {isStatsOpen && <StatsModal isDarkMode={isDarkMode} />}
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import { CardProgress, Deck, DeckStats } from "../types";
 import { INITIAL_DECKS } from "../data/initialDecks";
+import { useDeckStore } from "../store/deckStore";
 
 const DECKS_KEY = "deutschcards_user_decks_v1";
 const PROGRESS_KEY = "deutschcards_progress_v1";
@@ -59,20 +60,18 @@ export function getStoredProgress(): Record<string, CardProgress> {
 export function saveCardProgress(
   progress: CardProgress,
 ): Record<string, CardProgress> {
-  const current = getStoredProgress();
+  const state = useDeckStore.getState();
   const key = `${progress.deckId}_${progress.cardId}`;
-  current[key] = {
-    ...progress,
-    lastReviewedAt: Date.now(),
+  const updatedMap: Record<string, CardProgress> = {
+    ...state.progressMap,
+    [key]: {
+      ...progress,
+      lastReviewedAt: Date.now(),
+    },
   };
 
-  try {
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(current));
-  } catch (e) {
-    console.error("Failed to save card progress", e);
-  }
-
-  return current;
+  state.setProgressMap(updatedMap);
+  return updatedMap;
 }
 
 // Get pinned deck IDs
@@ -131,31 +130,32 @@ export function calculateDeckStats(
 // Reset progress for a specific deck
 export function resetDeckProgress(
   deckId: string,
+  currentMap?: Record<string, CardProgress>,
 ): Record<string, CardProgress> {
-  const current = getStoredProgress();
-  Object.keys(current).forEach((key) => {
-    if (key.startsWith(`${deckId}_`)) {
-      delete current[key];
+  const state = useDeckStore.getState();
+  const sourceMap = currentMap ?? state.progressMap;
+  const updatedMap: Record<string, CardProgress> = {};
+
+  Object.entries(sourceMap).forEach(([key, value]) => {
+    if (!key.startsWith(`${deckId}_`)) {
+      updatedMap[key] = value;
     }
   });
 
-  try {
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(current));
-  } catch (e) {
-    console.error("Failed to reset deck progress", e);
-  }
-
-  return current;
+  state.setProgressMap(updatedMap);
+  return updatedMap;
 }
 
 // Export backup data as JSON file download
 export function exportDataAsJSON(): void {
+  const { decks, progressMap, pinnedIds } = useDeckStore.getState();
+
   const data = {
     version: "1.0",
     exportedAt: new Date().toISOString(),
-    decks: getStoredDecks().filter((d) => !d.isPublic),
-    progress: getStoredProgress(),
-    pinned: getStoredPinned(),
+    decks: decks.filter((d) => !d.isPublic),
+    progress: progressMap,
+    pinned: pinnedIds,
   };
 
   const blob = new Blob([JSON.stringify(data, null, 2)], {
@@ -173,40 +173,55 @@ export function exportDataAsJSON(): void {
 export function importDataFromJSON(jsonString: string): {
   success: boolean;
   message: string;
-  data?: any;
+  data?: {
+    decks?: Deck[];
+    progress?: Record<string, CardProgress>;
+    pinned?: string[];
+  };
 } {
   try {
-    const data = JSON.parse(jsonString);
+    const parsed = JSON.parse(jsonString);
 
-    if (!data || typeof data !== "object") {
+    if (!parsed || typeof parsed !== "object") {
       return { success: false, message: "Некоректний формат файлу" };
     }
 
-    if (Array.isArray(data.decks)) {
-      const currentDecks = getStoredDecks();
-      // Merge imported custom decks
-      data.decks.forEach((importedDeck: Deck) => {
-        const idx = currentDecks.findIndex((d) => d.id === importedDeck.id);
+    const state = useDeckStore.getState();
+    let nextDecks = [...state.decks];
+    let nextProgress = { ...state.progressMap };
+    let nextPinned = [...state.pinnedIds];
+
+    if (Array.isArray(parsed.decks)) {
+      parsed.decks.forEach((importedDeck: Deck) => {
+        const idx = nextDecks.findIndex((d) => d.id === importedDeck.id);
         if (idx >= 0) {
-          currentDecks[idx] = importedDeck;
+          nextDecks[idx] = importedDeck;
         } else {
-          currentDecks.push(importedDeck);
+          nextDecks.push(importedDeck);
         }
       });
-      saveUserDecks(currentDecks);
+      state.setDecks(nextDecks);
     }
 
-    if (data.progress && typeof data.progress === "object") {
-      const currentProgress = getStoredProgress();
-      const merged = { ...currentProgress, ...data.progress };
-      localStorage.setItem(PROGRESS_KEY, JSON.stringify(merged));
+    if (parsed.progress && typeof parsed.progress === "object") {
+      nextProgress = { ...nextProgress, ...parsed.progress };
+      state.setProgressMap(nextProgress);
     }
 
-    if (Array.isArray(data.pinned)) {
-      savePinnedDecks(data.pinned);
+    if (Array.isArray(parsed.pinned)) {
+      nextPinned = Array.from(new Set([...nextPinned, ...parsed.pinned]));
+      state.setPinnedIds(nextPinned);
     }
 
-    return { success: true, message: "Дані успішно імпортовано!", data: data };
+    return {
+      success: true,
+      message: "Дані успішно імпортовано!",
+      data: {
+        decks: nextDecks,
+        progress: nextProgress,
+        pinned: nextPinned,
+      },
+    };
   } catch (e) {
     return {
       success: false,
