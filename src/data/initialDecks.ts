@@ -2390,6 +2390,454 @@ export const INITIAL_DECKS: Deck[] = [
         },
         partOfSpeech: "noun",
       },
+      {
+        id: "lid_46",
+        german: "Gesetz",
+        article: "das",
+        plural: "-e",
+        translation: {
+          uk: "закон",
+          en: "law",
+        },
+        exampleGerman:
+          "Der Bundestag berät über neue Gesetze und verabschiedet sie.",
+        exampleTranslation: {
+          uk: "Бундестаг обговорює нові закони та ухвалює їх.",
+          en: "The Bundestag deliberates on new laws and passes them.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_47",
+        german: "verabschieden",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "ухвалювати / приймати (закон)",
+          en: "to pass / enact (a law)",
+        },
+        exampleGerman: "Das Parlament hat das Gesetz gestern verabschiedet.",
+        exampleTranslation: {
+          uk: "Парламент ухвалив цей закон учора.",
+          en: "Parliament passed the law yesterday.",
+        },
+        partOfSpeech: "verb",
+      },
+      {
+        id: "lid_48",
+        german: "verstoßen gegen",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "порушувати (закон / правила)",
+          en: "to violate / infringe (a law)",
+        },
+        exampleGerman:
+          "Wer gegen das Gesetz verstößt, wird vom Gericht bestraft.",
+        exampleTranslation: {
+          uk: "Хто порушує закон, того карає суд.",
+          en: "Whoever violates the law is punished by the court.",
+        },
+        partOfSpeech: "verb",
+        notes: {
+          uk: "verstoßen gegen + Akkusativ",
+          en: "verstoßen gegen + Accusative",
+        },
+      },
+      {
+        id: "lid_49",
+        german: "einhalten",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "дотримуватися (законів / правил)",
+          en: "to comply with / observe",
+        },
+        exampleGerman: "Alle Bürger müssen die geltenden Gesetze einhalten.",
+        exampleTranslation: {
+          uk: "Усі громадяни повинні дотримуватися чинних законів.",
+          en: "All citizens must comply with the applicable laws.",
+        },
+        partOfSpeech: "verb",
+      },
+      {
+        id: "lid_50",
+        german: "verfassungswidrig",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "антиконституційний / такий, що суперечить конституції",
+          en: "unconstitutional",
+        },
+        exampleGerman:
+          "Das Bundesverfassungsgericht kann verfassungswidrige Parteien verbieten.",
+        exampleTranslation: {
+          uk: "Федеральний конституційний суд може заборонити антиконституційні партії.",
+          en: "The Federal Constitutional Court can ban unconstitutional parties.",
+        },
+        partOfSpeech: "adjective",
+      },
+      {
+        id: "lid_51",
+        german: "Gericht",
+        article: "das",
+        plural: "-e",
+        translation: {
+          uk: "суд",
+          en: "court",
+        },
+        exampleGerman:
+          "In Deutschland sind die Gerichte unabhängig von der Regierung.",
+        exampleTranslation: {
+          uk: "У Німеччині суди незалежні від уряду.",
+          en: "In Germany, the courts are independent of the government.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_52",
+        german: "Staat",
+        article: "der",
+        plural: "-en",
+        translation: {
+          uk: "держава",
+          en: "state",
+        },
+        exampleGerman: "Deutschland ist ein föderalistischer Staat.",
+        exampleTranslation: {
+          uk: "Німеччина — федеративна держава.",
+          en: "Germany is a federal state.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_53",
+        german: "föderalistisch",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "федеративний",
+          en: "federal / federalist",
+        },
+        exampleGerman:
+          "Durch den föderalistischen Aufbau haben die Bundesländer eigene Aufgaben.",
+        exampleTranslation: {
+          uk: "Завдяки федеративному устрою федеральні землі мають власні завдання.",
+          en: "Due to the federal structure, the federal states have their own responsibilities.",
+        },
+        partOfSpeech: "adjective",
+      },
+      {
+        id: "lid_54",
+        german: "Bund",
+        article: "der",
+        plural: "",
+        translation: {
+          uk: "Федерація (федеральний рівень влади у ФРН)",
+          en: "Federation (federal level of government)",
+        },
+        exampleGerman:
+          "Der Bund ist unter anderem für die Außenpolitik zuständig.",
+        exampleTranslation: {
+          uk: "Федеральний уряд (Федерація) відповідає, серед іншого, за зовнішню політику.",
+          en: "The Federation is responsible, among other things, for foreign policy.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_55",
+        german: "Kommune",
+        article: "die",
+        plural: "-n",
+        translation: {
+          uk: "комуна / орган місцевого самоврядування",
+          en: "municipality / local authority",
+        },
+        exampleGerman:
+          "Städte und Gemeinden bilden die Kommunen in Deutschland.",
+        exampleTranslation: {
+          uk: "Міста та громади утворюють комуни в Німеччині.",
+          en: "Cities and municipalities form the local authorities in Germany.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_56",
+        german: "Gemeinde",
+        article: "die",
+        plural: "-n",
+        translation: {
+          uk: "громада / муніципалітет",
+          en: "municipality / community",
+        },
+        exampleGerman:
+          "Die Gemeinde verwaltet lokale Aufgaben wie Kindergärten oder Straßen.",
+        exampleTranslation: {
+          uk: "Громада керує місцевими справами, такими як дитячі садки чи дороги.",
+          en: "The municipality manages local tasks such as kindergartens or roads.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_57",
+        german: "zuständig sein für",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "відповідати за / бути компетентним у",
+          en: "to be responsible for",
+        },
+        exampleGerman:
+          "Für die Schulpolitik sind in Deutschland die Bundesländer zuständig.",
+        exampleTranslation: {
+          uk: "За шкільну політику в Німеччині відповідають федеральні землі.",
+          en: "In Germany, the federal states are responsible for school policy.",
+        },
+        partOfSpeech: "verb",
+        notes: {
+          uk: "zuständig sein für + Akkusativ",
+          en: "zuständig sein für + Accusative",
+        },
+      },
+      {
+        id: "lid_58",
+        german: "Außenpolitik",
+        article: "die",
+        plural: "",
+        translation: {
+          uk: "зовнішня політика",
+          en: "foreign policy",
+        },
+        exampleGerman:
+          "Die Außenpolitik wird von der Bundesregierung gestaltet.",
+        exampleTranslation: {
+          uk: "Зовнішню політику формує федеральний уряд.",
+          en: "Foreign policy is shaped by the federal government.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_59",
+        german: "Schulpolitik",
+        article: "die",
+        plural: "",
+        translation: {
+          uk: "шкільна / освітня політика",
+          en: "school / education policy",
+        },
+        exampleGerman:
+          "Die Schulpolitik gehört zur Kulturhoheit der Bundesländer.",
+        exampleTranslation: {
+          uk: "Шкільна політика належить до культурного суверенітету федеральних земель.",
+          en: "School policy belongs to the cultural sovereignty of the federal states.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_60",
+        german: "Einwanderungspolitik",
+        article: "die",
+        plural: "",
+        translation: {
+          uk: "імміграційна політика",
+          en: "immigration policy",
+        },
+        exampleGerman:
+          "Die Einwanderungspolitik regelt den Zuzug von Menschen aus dem Ausland.",
+        exampleTranslation: {
+          uk: "Імміграційна політика регулює переїзд людей з-за кордону.",
+          en: "Immigration policy regulates the influx of people from abroad.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_61",
+        german: "Gesundheitspolitik",
+        article: "die",
+        plural: "",
+        translation: {
+          uk: "політика у сфері охорони здоров'я",
+          en: "health policy",
+        },
+        exampleGerman:
+          "Krankenhäuser und Krankenkassen sind wichtige Themen der Gesundheitspolitik.",
+        exampleTranslation: {
+          uk: "Лікарні та лікарняні каси є важливими темами політики охорони здоров'я.",
+          en: "Hospitals and health insurance funds are important topics in health policy.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_62",
+        german: "Sparmaßnahme",
+        article: "die",
+        plural: "-n",
+        translation: {
+          uk: "захід економії / скорочення бюджетних витрат",
+          en: "austerity measure / cost-saving measure",
+        },
+        exampleGerman:
+          "Die Regierung beschloss Sparmaßnahmen, um den Haushalt zu entlasten.",
+        exampleTranslation: {
+          uk: "Уряд ухвалив заходи економії, щоб розвантажити бюджет.",
+          en: "The government decided on austerity measures to relieve the budget.",
+        },
+        partOfSpeech: "noun",
+      },
+
+      {
+        id: "lid_63",
+        german: "Soziale Marktwirtschaft",
+        article: "die",
+        plural: "",
+        translation: {
+          uk: "соціальна ринкова економіка",
+          en: "social market economy",
+        },
+        exampleGerman:
+          "Die Wirtschaftsform in Deutschland heißt Soziale Marktwirtschaft.",
+        exampleTranslation: {
+          uk: "Економічна система в Німеччині називається соціальною ринковою економікою.",
+          en: "The economic system in Germany is called the social market economy.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_64",
+        german: "Angebot und Nachfrage",
+        article: "das",
+        plural: "",
+        translation: {
+          uk: "попит і пропозиція",
+          en: "supply and demand",
+        },
+        exampleGerman:
+          "In der Marktwirtschaft regeln Angebot und Nachfrage die Preise.",
+        exampleTranslation: {
+          uk: "У ринковій економіці попит і пропозиція регулюють ціни.",
+          en: "In a market economy, supply and demand regulate prices.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_65",
+        german: "Sozialversicherung",
+        article: "die",
+        plural: "-en",
+        translation: {
+          uk: "соціальне страхування",
+          en: "social security / social insurance",
+        },
+        exampleGerman:
+          "Die Sozialversicherung schützt die Menschen bei Krankheit, Arbeitslosigkeit und im Alter.",
+        exampleTranslation: {
+          uk: "Соціальне страхування захищає людей у разі хвороби, безробіття та в старості.",
+          en: "Social insurance protects people in the event of illness, unemployment, and old age.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_66",
+        german: "Steuer",
+        article: "die",
+        plural: "-n",
+        translation: {
+          uk: "податок",
+          en: "tax",
+        },
+        exampleGerman:
+          "Mit den Steuern finanziert der Staat Schulen, Straßen und Sozialleistungen.",
+        exampleTranslation: {
+          uk: "За рахунок податків держава фінансує школи, дороги та соціальні виплати.",
+          en: "With taxes, the state finances schools, roads, and social benefits.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_67",
+        german: "Gewerkschaft",
+        article: "die",
+        plural: "-en",
+        translation: {
+          uk: "профспілка",
+          en: "trade union / labor union",
+        },
+        exampleGerman:
+          "Gewerkschaften vertreten die Interessen der Arbeitnehmer.",
+        exampleTranslation: {
+          uk: "Профспілки представляють інтереси найманих працівників.",
+          en: "Trade unions represent the interests of employees.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_68",
+        german: "Arbeitgeberverband",
+        article: "der",
+        plural: '"-e (Arbeitgeberverbände)',
+        translation: {
+          uk: "об'єднання роботодавців",
+          en: "employers' association",
+        },
+        exampleGerman:
+          "Arbeitgeberverbände verhandeln mit den Gewerkschaften über Löhne und Arbeitszeiten.",
+        exampleTranslation: {
+          uk: "Об'єднання роботодавців ведуть переговори з профспілками щодо зарплат і робочого часу.",
+          en: "Employers' associations negotiate with trade unions over wages and working hours.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_69",
+        german: "Mutterschutzgesetz",
+        article: "das",
+        plural: "-e",
+        translation: {
+          uk: "закон про охорону материнства",
+          en: "Maternity Protection Act",
+        },
+        exampleGerman:
+          "Das Mutterschutzgesetz schützt schwangere Frauen am Arbeitsplatz.",
+        exampleTranslation: {
+          uk: "Закон про охорону материнства захищає вагітних жінок на робочому місці.",
+          en: "The Maternity Protection Act protects pregnant women in the workplace.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_70",
+        german: "Kündigungsschutz",
+        article: "der",
+        plural: "",
+        translation: {
+          uk: "захист від необґрунтованого звільнення",
+          en: "protection against dismissal",
+        },
+        exampleGerman:
+          "Der Kündigungsschutz erschwert es Arbeitgebern, Mitarbeiter ohne Grund zu entlassen.",
+        exampleTranslation: {
+          uk: "Захист від звільнення ускладнює роботодавцям звільнення працівників без причини.",
+          en: "Protection against dismissal makes it difficult for employers to fire employees without reason.",
+        },
+        partOfSpeech: "noun",
+      },
+      {
+        id: "lid_71",
+        german: "Klage erheben",
+        article: "",
+        plural: "",
+        translation: {
+          uk: "подавати позов до суду",
+          en: "to file a lawsuit / bring an action",
+        },
+        exampleGerman:
+          "Bei einer unfairen Kündigung kann man vor dem Arbeitsgericht Klage erheben.",
+        exampleTranslation: {
+          uk: "У разі несправедливого звільнення можна подати позов до суду з трудових спорів.",
+          en: "In the event of an unfair dismissal, one can file a lawsuit before the labor court.",
+        },
+        partOfSpeech: "verb",
+      },
     ],
   },
 ];
